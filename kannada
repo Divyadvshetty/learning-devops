@@ -1,1 +1,134 @@
-kannada divya
+pipeline {
+    agent any
+
+    environment {
+        APP_NAME = 'BankingApplication'
+        VERSION = '1.0'
+        DEPLOY_ENV = 'Development'
+    }
+
+    options {
+        timeout(time: 10, unit: 'MINUTES')
+    }
+
+    stages {
+
+        stage('GitHub Checkout') {
+            steps {
+                echo 'Connecting to GitHub'
+
+                git(
+                    url: 'https://github.com/YOUR-USERNAME/jenkins-github-practical.git',
+                    branch: 'main'
+                )
+            }
+        }
+
+        stage('Repository Validation') {
+            steps {
+                sh '''
+                    echo "Checking Repository"
+
+                    pwd
+                    ls -la
+
+                    test -f test1
+                    test -f test2
+                    test -f README.md
+                '''
+            }
+        }
+
+        stage('Git Information') {
+            steps {
+                sh '''
+                    echo "Latest Commit"
+
+                    git log -1 --oneline
+
+                    echo "Current Branch"
+
+                    git branch --show-current
+
+                    echo "Commit ID"
+
+                    git rev-parse HEAD
+                '''
+            }
+        }
+
+        stage('Application Build') {
+            steps {
+                sh 'bash build.sh'
+            }
+        }
+
+        stage('Unit Testing') {
+            steps {
+                sh '''
+                    grep -q "BankingApp" app.txt
+
+                    echo "Application Tests Successful"
+                '''
+            }
+        }
+
+        stage('Code Quality Simulation') {
+            steps {
+                echo 'Simulating SonarQube Code Quality Scan'
+            }
+        }
+
+        stage('Security Scan Simulation') {
+            steps {
+                echo 'Simulating Checkmarx Security Scan'
+                echo 'Simulating Black Duck Dependency Scan'
+            }
+        }
+
+        stage('Generate Build Report') {
+            steps {
+                sh '''
+                    mkdir -p reports
+
+                    echo "Application: BankingApplication" > reports/build-report.txt
+
+                    echo "Version: 1.0" >> reports/build-report.txt
+
+                    echo "Branch: $(git branch --show-current)" >> reports/build-report.txt
+
+                    echo "Commit: $(git rev-parse HEAD)" >> reports/build-report.txt
+
+                    echo "Date: $(date)" >> reports/build-report.txt
+
+                    cat reports/build-report.txt
+                '''
+
+                archiveArtifacts artifacts: 'reports/*',
+                                 fingerprint: true
+            }
+        }
+
+        stage('Deployment Simulation') {
+            steps {
+                echo "Deploying ${APP_NAME}"
+                echo "Version: ${VERSION}"
+                echo "Environment: ${DEPLOY_ENV}"
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'GitHub CI/CD Pipeline Successful'
+        }
+
+        failure {
+            echo 'GitHub CI/CD Pipeline Failed'
+        }
+
+        always {
+            echo 'Pipeline Execution Completed'
+        }
+    }
+}
