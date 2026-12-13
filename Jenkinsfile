@@ -6,7 +6,7 @@ pipeline {
     parameters {
         choice(
             name: 'BRANCH_NAME',
-            choices: ['main', 'dheeraj', 'kannada_group'],
+            choices: ['main', 'geetha', 'merge'],
             description: 'Select GitHub branch'
         )
     }
@@ -34,7 +34,7 @@ pipeline {
     stages {
         stage('1. Checkout & Metadata') {
             steps {
-                git url: 'https://github.com/Savitha-putra/secure-ai-devsecops-platform.git',
+                git url: 'https://github.com/Divyadvshetty/learning-devops.git',
                     branch: params.BRANCH_NAME
 
                 echo "Building ${APP_NAME} | Branch: ${SELECTED_BRANCH} | Tag: ${BUILD_TAG} | Env: ${DEPLOY_ENV}"
