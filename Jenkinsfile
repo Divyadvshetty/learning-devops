@@ -132,21 +132,7 @@ pipeline {
             }
         }
 
-        stage('9. Create Artifact') {
-    when {
-        expression { return params.BRANCH_NAME == 'main' }
-    }
-    steps {
-        echo "Preparing PRODUCTION release artifact for ${APP_NAME}..."
-
-        sh '''
-            echo "Application: ${APP_NAME}" > release.txt
-            echo "Build: ${BUILD_NUMBER}" >> release.txt
-            echo "Status: SUCCESS" >> release.txt
-        '''
-
-        archiveArtifacts artifacts: '*.txt',
-                         fingerprint: true
+        
     }
 }
             }
@@ -154,7 +140,23 @@ pipeline {
     }
 
     // 6. Post-Pipeline Actions (Executed after all stages finish)
-    post {
+    post {stage('9. Create Artifact') {
+    when {
+        expression { params.BRANCH_NAME == 'main' }
+    }
+    steps {
+        echo "Creating release artifact..."
+
+        sh 'pwd'
+        sh 'ls -la'
+        sh 'echo "Hello Jenkins DevOps" > release.txt'
+
+        sh 'ls -l release.txt'
+
+        archiveArtifacts artifacts: 'release.txt',
+                         fingerprint: true
+    }
+
         always {
             echo "Pipeline execution finished for ${BUILD_TAG}. Cleaning workspace..."
             cleanWs()
