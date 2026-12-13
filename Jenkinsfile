@@ -1,8 +1,6 @@
 pipeline {
     // 1. Run on agent-1 (never on Controller)
-    agent {
-        label 'agent-1'
-    }
+    agent any
 
     // 2. Branch selection parameter
     parameters {
