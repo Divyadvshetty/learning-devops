@@ -5,7 +5,7 @@ pipeline {
     parameters {
         choice(
             name: 'BRANCH',
-            choices: ['main', 'development', 'feature-login'],
+            choices: ['main', 'geetha', 'merge'],
             description: 'Select application branch'
         )
     }
@@ -36,7 +36,7 @@ pipeline {
                 script {
                     if (params.BRANCH == 'main') {
                         echo 'Production Deployment Selected'
-                    } else if (params.BRANCH == 'development') {
+                    } else if (params.BRANCH == 'geetha') {
                         echo 'Development Deployment Selected'
                     } else {
                         echo 'Feature Branch Validation'
