@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Jenkinsfile Retrieved from GitHub'
+                echo 'jenkinsfile Retrieved from GitHub'
             }
         }
 
