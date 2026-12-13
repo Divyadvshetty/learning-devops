@@ -19,8 +19,10 @@ pipeline {
         stage('Testing') {
             steps {
                 echo 'Application Testing Completed'
-            }
-        }
-    }
+             }
+         }
+     }
+  }
 }
-}
+    
+    
