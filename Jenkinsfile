@@ -138,7 +138,7 @@ pipeline {
             }
             steps {
                 echo "Preparing PRODUCTION release artifact for ${APP_NAME}..."
-                archiveArtifacts artifacts: '.txt', fingerprint: true
+                archiveArtifacts artifacts:".txt". , fingerprint: true
             }
         }
     }
