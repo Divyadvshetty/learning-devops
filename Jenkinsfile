@@ -132,13 +132,23 @@ pipeline {
             }
         }
 
-        stage('9. Production Release Gate') {
-            when {
-                expression { return params.BRANCH_NAME == 'main' }
-            }
-            steps {
-                echo "Preparing PRODUCTION release artifact for ${APP_NAME}..."
-                archiveArtifacts artifacts:".txt". fingerprint: true
+        stage('9. Create Artifact') {
+    when {
+        expression { return params.BRANCH_NAME == 'main' }
+    }
+    steps {
+        echo "Preparing PRODUCTION release artifact for ${APP_NAME}..."
+
+        sh '''
+            echo "Application: ${APP_NAME}" > release.txt
+            echo "Build: ${BUILD_NUMBER}" >> release.txt
+            echo "Status: SUCCESS" >> release.txt
+        '''
+
+        archiveArtifacts artifacts: '*.txt',
+                         fingerprint: true
+    }
+}
             }
         }
     }
