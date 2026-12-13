@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -9,19 +8,17 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Jenkinsfile Retrieved from GitHub'
+                git(
+                    url: 'https://github.com/YOUR-USERNAME/jenkins-github-practical.git',
+                    branch: 'main'
+                )
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Application Build Started'
-            }
-        }
-
-        stage('Testing') {
-            steps {
-                echo 'Application Testing Completed'
+                echo 'GitHub Push Detected'
+                echo 'Starting Application Build'
             }
         }
     }
