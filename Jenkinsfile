@@ -1,9 +1,16 @@
-
 pipeline {
     agent any
 
-    triggers {
-        githubPush()
+    parameters {
+        choice(
+            name: 'BRANCH',
+            choices: ['main', 'development', 'feature-login'],
+            description: 'Select application branch'
+        )
+    }
+
+    environment {
+        APP_NAME = 'BankingApplication'
     }
 
     stages {
@@ -11,15 +18,29 @@ pipeline {
             steps {
                 git(
                     url: 'https://github.com/Divyadvshetty/learning-devops.git',
-                    branch: 'main'
+                    branch: params.BRANCH
                 )
             }
         }
 
         stage('Build') {
             steps {
-                echo 'GitHub Push Detected'
-                echo 'Starting Application Build'
+                echo "Building ${APP_NAME}"
+                sh 'bash build.sh'
+            }
+        }
+
+        stage('Deployment Simulation') {
+            steps {
+                script {
+                    if (params.BRANCH == 'main') {
+                        echo 'Production Deployment Selected'
+                    } else if (params.BRANCH == 'development') {
+                        echo 'Development Deployment Selected'
+                    } else {
+                        echo 'Feature Branch Validation'
+                    }
+                }
             }
         }
     }
